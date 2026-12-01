@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>线道 NetLane — Windows 多网卡软件分流与隔离调度器</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --card: #162137;
+      --border: #253450;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei UI", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(56,189,248,0.12), transparent 38%),
+                  radial-gradient(circle at 80% 15%, rgba(52,211,153,0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7,13,26,0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 66px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid; place-items: center; font-size: 18px; color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 20px; border-radius: 9px; font-weight: 600; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: all .2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #10b981); color: #fff;
+      box-shadow: 0 8px 24px rgba(14,165,233,0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline {
+      background: var(--card); border-color: var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+      color: var(--cyan); font-size: 13px; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.18; font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 680px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .mockup {
+      margin: 46px auto 0; max-width: 920px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.55); text-align: left;
+    }
+    .mockup-grid { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .mockup-grid { grid-template-columns: 1fr; } }
+    .mock-col {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .mock-col.cyan { border-top: 3px solid var(--cyan); }
+    .mock-col.emerald { border-top: 3px solid var(--emerald); }
+    .mock-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .app-chip {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between;
+    }
+    section { padding: 68px 0; }
+    .sec-head { text-align: center; margin-bottom: 42px; }
+    .sec-head h2 { font-size: 32px; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .feat-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .feat-card p { color: var(--muted); font-size: 13.5px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.25), 0 20px 50px rgba(2,132,199,0.2);
+      position: relative;
+    }
+    .tag-hot {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px;
+    }
+    .price-val { font-size: 38px; font-weight: 800; margin: 12px 0 4px; }
+    .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
+    .price-list li { padding: 6px 0; font-size: 14px; color: #cbd5e1; }
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .faq-item h4 { font-size: 15.5px; margin-bottom: 6px; color: var(--cyan); }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-icon">⇄</div>
+        <span data-zh="线道 NetLane" data-en="NetLane">线道 NetLane</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" data-zh="核心功能" data-en="Features">核心功能</a>
+        <a href="#pricing" data-zh="版本定价" data-en="Pricing">版本定价</a>
+        <a href="#faq" data-zh="常见问题" data-en="FAQ">常见问题</a>
+        <button id="langToggle" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">EN</button>
+        <a href="#pricing" class="btn btn-primary" style="padding:7px 15px;font-size:13px;" data-zh="立即获取" data-en="Get NetLane">立即获取</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="pill" data-zh="✨ Windows 10 / 11 原生多网卡分流与隔离神器 · 无需折腾路由表" data-en="✨ Modern Drag-and-Drop Multi-NIC Router & Isolation for Windows 10/11">✨ Windows 10 / 11 原生多网卡分流与隔离神器 · 无需折腾路由表</div>
+      <h1>
+        <span data-zh="把软件拖进网卡卡片，" data-en="Drag Any App Onto a NIC,">把软件拖进网卡卡片，</span><br />
+        <span class="grad" data-zh="不同软件各走各自宽带" data-en="Route Every App Independently">不同软件各走各自宽带</span>
+      </h1>
+      <p data-zh="再也不用敲复杂的 route 命令或拔网线！支持 WiFi + 多有线网口 + USB 网卡 + 宽带拨号 + 独立专线，按进程与子进程智能关联分流，并支持严格防串线隔离与局域网共享。" data-en="No more ForceBindIP crashes or manual route tables. Visually assign apps to WiFi, Ethernet, USB LAN, PPPoE, or dedicated proxy lanes with automatic child-process linking, Kill-Switch isolation, and LAN sharing.">
+        再也不用敲复杂的 route 命令或拔网线！支持 WiFi + 多有线网口 + USB 网卡 + 宽带拨号 + 独立专线，按进程与子进程智能关联分流，并支持严格防串线隔离与局域网共享。
+      </p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary" data-zh="⬇ 免费下载 Windows 版 (~350 KB)" data-en="⬇ Free Download for Windows (~350 KB)">⬇ 免费下载 Windows 版 (~350 KB)</a>
+        <a href="#pricing" class="btn btn-outline" data-zh="★ 查看 Pro 买断方案" data-en="★ View Pro Lifetime Pricing">★ 查看 Pro 买断方案</a>
+      </div>
+
+      <div class="mockup">
+        <div class="mockup-grid">
+          <div class="mock-col">
+            <div class="mock-title"><span data-zh="软件列表" data-en="Running Apps">软件列表</span><span style="color:var(--muted);font-size:12px;">⋮⋮</span></div>
+            <div class="app-chip"><span>WeChat</span><span style="color:var(--muted)">拖向右侧 →</span></div>
+            <div class="app-chip"><span>Steam</span><span style="color:var(--muted)">拖向右侧 →</span></div>
+            <div class="app-chip"><span>WPS Office</span><span style="color:var(--muted)">拖向右侧 →</span></div>
+          </div>
+          <div class="mock-col cyan">
+            <div class="mock-title"><span>📶 WLAN (办公外网 / 专线)</span><span style="color:var(--purple);font-size:12px;">🛡 已隔离</span></div>
+            <div class="app-chip"><span>Claude / Chrome</span><span style="color:var(--cyan)">🔗 整目录关联</span></div>
+            <div class="app-chip"><span>VS Code / IDE</span><span style="color:var(--cyan)">🔗 含后台引擎</span></div>
+          </div>
+          <div class="mock-col emerald">
+            <div class="mock-title"><span>🔌 以太网 (千兆内网 / 宽带)</span><span style="color:var(--emerald);font-size:12px;">★ 默认</span></div>
+            <div class="app-chip"><span>公司 OA / ERP</span><span style="color:var(--emerald)">1 Gbps</span></div>
+            <div class="app-chip"><span>下载器 / 直播推流</span><span style="color:var(--emerald)">不抢带宽</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-zh="为真实多网场景打磨的硬核能力" data-en="Built for Real Multi-Network Workflows">为真实多网场景打磨的硬核能力</h2>
+        <p data-zh="从政企内外网并行，到开发者专线隔离与双宽带调度，一套软件全搞定" data-en="From corporate dual-LAN setups to strict app isolation and dual-ISP gaming">从政企内外网并行，到开发者专线隔离与双宽带调度，一套软件全搞定</p>
+      </div>
+      <div class="grid-4">
+        <div class="feat-card">
+          <div class="feat-icon">🔗</div>
+          <h3 data-zh="智能关联后台子进程" data-en="Smart Child-Process Linking">智能关联后台子进程</h3>
+          <p data-zh="自动追踪软件安装目录与派生的后台语言引擎/辅助进程，杜绝主界面与后端走错网卡导致的掉线与报错。" data-en="Automatically captures installation folders and dynamically spawned backend helper processes so modern Electron/IDE apps never split across NICs.">自动追踪软件安装目录与派生的后台语言引擎/辅助进程，杜绝主界面与后端走错网卡导致的掉线与报错。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🛡</div>
+          <h3 data-zh="严格隔离 · 防串线防泄露" data-en="Strict Isolation & Kill-Switch">严格隔离 · 防串线防泄露</h3>
+          <p data-zh="开启严格隔离后：线路一断立即阻断联网绝不回退其他网卡，同时封堵 IPv6 偷跑、WebRTC 探测与 DNS 泄露。" data-en="Fail-closed Kill-Switch blocks traffic immediately if the assigned NIC drops, plus IPv6 leak blocking, WebRTC STUN blocking, and isolated per-lane DNS.">开启严格隔离后：线路一断立即阻断联网绝不回退其他网卡，同时封堵 IPv6 偷跑、WebRTC 探测与 DNS 泄露。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🧭</div>
+          <h3 data-zh="一键纯净隔离浏览器" data-en="1-Click Isolated Browser">一键纯净隔离浏览器</h3>
+          <p data-zh="为任意线路一键拉起独立数据目录的 Chrome/Edge 分身，独立 Cookie 与网络出口，不影响你平时使用的主浏览器。" data-en="Launch a dedicated Chrome/Edge instance with separate cookies, disabled WebRTC leaks, and traffic 100% locked to that lane.">为任意线路一键拉起独立数据目录的 Chrome/Edge 分身，独立 Cookie 与网络出口，不影响你平时使用的主浏览器。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🌐</div>
+          <h3 data-zh="局域网共享 · 拯救单网卡台式机" data-en="LAN Share for Single-NIC Desktops">局域网共享 · 拯救单网卡台式机</h3>
+          <p data-zh="双网电脑一键把 WiFi/专线共享给局域网，同屋没有 WiFi 的台式机直接粘贴地址即可按软件精准分流！" data-en="Share any NIC or proxy lane over your LAN so single-NIC desktop PCs can also split-route apps cleanly without WiFi hardware.">双网电脑一键把 WiFi/专线共享给局域网，同屋没有 WiFi 的台式机直接粘贴地址即可按软件精准分流！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-zh="一次买断，拒绝订阅套路" data-en="Simple One-Time Pricing. No Subscriptions.">一次买断，拒绝订阅套路</h2>
+        <p data-zh="先免费体验核心拖拽分流，满意后再升级 Pro 专业版" data-en="Start free with core drag-and-drop routing, upgrade once when you need Pro power">先免费体验核心拖拽分流，满意后再升级 Pro 专业版</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card" id="download">
+          <h3 data-zh="免费体验版 (Free)" data-en="Free Edition">免费体验版 (Free)</h3>
+          <div class="price-val">¥0</div>
+          <div class="price-sub" data-zh="永久免费 · 无需注册" data-en="Free forever · No account required">永久免费 · 无需注册</div>
+          <ul class="price-list">
+            <li>✓ <span data-zh="支持 2 张物理网卡拖拽分流" data-en="Up to 2 physical network adapters">支持 2 张物理网卡拖拽分流</span></li>
+            <li>✓ <span data-zh="最多固定 3 个常用软件" data-en="Up to 3 assigned apps">最多固定 3 个常用软件</span></li>
+            <li>✓ <span data-zh="支持智能关联后台子进程" data-en="Smart child-process auto-linking">支持智能关联后台子进程</span></li>
+            <li>✓ <span data-zh="双出口测 IP 与实时连接监控" data-en="Dual-IP check & live connection monitor">双出口测 IP 与实时连接监控</span></li>
+          </ul>
+          <a href="https://github.com/YOUR_USERNAME/NetLane/releases/latest" class="btn btn-outline" data-zh="免费下载安装包" data-en="Download Free">免费下载安装包</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="tag-hot" data-zh="最受欢迎 · 终身买断" data-en="Most Popular · Lifetime">最受欢迎 · 终身买断</div>
+          <h3 data-zh="个人专业版 (Pro)" data-en="Pro Personal">个人专业版 (Pro)</h3>
+          <div class="price-val" data-zh="¥49" data-en="$19">¥49</div>
+          <div class="price-sub" data-zh="早鸟特惠 ¥29.9 · 一次买断永久使用（支持 2 台设备）" data-en="One-time payment · Lifetime license (up to 2 PCs)">早鸟特惠 ¥29.9 · 一次买断永久使用（支持 2 台设备）</div>
+          <ul class="price-list">
+            <li>✓ <span data-zh="不限网卡数量 & 不限软件数量" data-en="Unlimited NICs & unlimited apps">不限网卡数量 & 不限软件数量</span></li>
+            <li>✓ <span data-zh="🛡 严格隔离模式（断线阻断/禁IPv6/防泄露）" data-en="🛡 Strict Isolation (Kill-Switch & anti-leak)">🛡 严格隔离模式（断线阻断/禁IPv6/防泄露）</span></li>
+            <li>✓ <span data-zh="🧭 一键纯净隔离浏览器" data-en="🧭 1-Click Isolated Browser">🧭 一键纯净隔离浏览器</span></li>
+            <li>✓ <span data-zh="🌐 局域网共享出口 & 自定义代理/节点线路" data-en="🌐 LAN Share & Custom Proxy/Node Lanes">🌐 局域网共享出口 & 自定义代理/节点线路</span></li>
+            <li>✓ <span data-zh="网站域名分流、多场景方案、开机免弹窗自启" data-en="Domain Rules, Multi-Profiles & Silent Auto-Start">网站域名分流、多场景方案、开机免弹窗自启</span></li>
+          </ul>
+          <a href="https://afdian.com/a/YOUR_AFDIAN" class="btn btn-primary" data-zh="获取 Pro 激活码（微信/支付宝）" data-en="Buy Pro Key (Lemon Squeezy)">获取 Pro 激活码（微信/支付宝）</a>
+        </div>
+
+        <div class="price-card">
+          <h3 data-zh="团队 / 工作室版 (Team)" data-en="Team / Studio">团队 / 工作室版 (Team)</h3>
+          <div class="price-val" data-zh="¥199" data-en="$49">¥199</div>
+          <div class="price-sub" data-zh="一次买断 · 最多 10 台电脑授权" data-en="One-time payment · Up to 10 PCs">一次买断 · 最多 10 台电脑授权</div>
+          <ul class="price-list">
+            <li>✓ <span data-zh="包含 Pro 专业版全部功能" data-en="Everything in Pro Personal">包含 Pro 专业版全部功能</span></li>
+            <li>✓ <span data-zh="最多 10 台工作站 / 台式机同时授权" data-en="Up to 10 workstations licensed">最多 10 台工作站 / 台式机同时授权</span></li>
+            <li>✓ <span data-zh="配置文件一键导出 / 多机批量导入" data-en="1-Click Config Export & Multi-PC Import">配置文件一键导出 / 多机批量导入</span></li>
+            <li>✓ <span data-zh="专属技术群优先响应支持" data-en="Priority technical support">专属技术群优先响应支持</span></li>
+          </ul>
+          <a href="https://afdian.com/a/YOUR_AFDIAN" class="btn btn-outline" data-zh="购买团队版授权" data-en="Buy Team License">购买团队版授权</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-zh="常见问题 FAQ" data-en="Frequently Asked Questions">常见问题 FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4 data-zh="1. 为什么运行时需要管理员权限？会改乱我的系统网络吗？" data-en="1. Why does it need Administrator privileges? Will it break my network?">1. 为什么运行时需要管理员权限？会改乱我的系统网络吗？</h4>
+          <p data-zh="分流需要创建微软签名的 Wintun 虚拟分流网卡，因此需要管理员权限。程序通过系统级 Job Object 托管，停止分流或关闭软件时会自动卸载虚拟网卡并 100% 还原系统原有网络。" data-en="Creating a Microsoft-signed Wintun virtual adapter requires admin elevation. A Windows Job Object guarantees automatic route cleanup whenever you stop routing or exit.">分流需要创建微软签名的 Wintun 虚拟分流网卡，因此需要管理员权限。程序通过系统级 Job Object 托管，停止分流或关闭软件时会自动卸载虚拟网卡并 100% 还原系统原有网络。</p>
+        </div>
+        <div class="faq-item">
+          <h4 data-zh="2. 换电脑了激活码还能继续用吗？" data-en="2. Can I transfer my Pro license to a new PC?">2. 换电脑了激活码还能继续用吗？</h4>
+          <p data-zh="可以！在旧电脑的「★ PRO 专业版」窗口中点「取消本机激活」，再在新电脑上重新输入激活码即可。" data-en="Yes! Click Deactivate inside the Pro License window on your old PC, then activate on your new machine.">可以！在旧电脑的「★ PRO 专业版」窗口中点「取消本机激活」，再在新电脑上重新输入激活码即可。</p>
+        </div>
+        <div class="faq-item">
+          <h4 data-zh="3. 台式机只有一根网线、没有 WiFi 也能用吗？" data-en="3. Can a desktop PC with only Ethernet (no WiFi) use NetLane?">3. 台式机只有一根网线、没有 WiFi 也能用吗？</h4>
+          <p data-zh="完全可以！同局域网里另一台双网电脑开启「🌐 局域网共享」后，没 WiFi 的台式机直接粘贴共享地址，就能把需要的软件拖进共享线路，其余软件照常走台式机自己的千兆网线。" data-en="Absolutely! Enable LAN Share on a dual-NIC PC in your network, then paste its address on your Ethernet-only desktop to split-route apps effortlessly.">完全可以！同局域网里另一台双网电脑开启「🌐 局域网共享」后，没 WiFi 的台式机直接粘贴共享地址，就能把需要的软件拖进共享线路，其余软件照常走台式机自己的千兆网线。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 NetLane (线道). Built for Windows 10 / 11 (x64). Open-source routing engine powered by sing-box (downloaded separately on first run).</p>
+    </div>
+  </footer>
+
+  <script>
+    let lang = 'zh';
+    const btn = document.getElementById('langToggle');
+    btn.addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      btn.textContent = lang === 'zh' ? 'EN' : '中文';
+      document.querySelectorAll('[data-zh]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    });
+  </script>
+</body>
+</html>
