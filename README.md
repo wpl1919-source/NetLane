@@ -67,7 +67,9 @@ Windows 默认把所有软件一锅端全走优先级最高的那一条网。**�
 - **Free 免费版**：永久免费，支持 **2 张物理网卡**、最多绑定 **3 个软件**，包含智能子进程关联、双出口测 IP 与实时监控。
 - **Pro 专业版（一次买断，终身使用）**：不限网卡数与软件数，解锁严格隔离、一键隔离浏览器、局域网共享、自定义代理/节点、网站域名规则、多场景方案、开机免弹窗自启与配置导入导出。
 
-> 🛒 **获取 Pro 激活码（爱发电官方主页）**：[https://ifdian.net/a/netlane](https://ifdian.net/a/netlane)
+> 🛒 **获取 Pro 终身买断激活码（早鸟特惠 ¥29.9 · 24h 自动发码）**：  
+> - **面包多直购（现货秒发，微信/支付宝）**：[https://mbd.pub/o/bread/YZaWm5hraw==](https://mbd.pub/o/bread/YZaWm5hraw==)  
+> - **爱发电官方主页**：[https://ifdian.net/a/netlane](https://ifdian.net/a/netlane)
 
 ---
 
