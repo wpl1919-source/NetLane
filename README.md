@@ -6,8 +6,9 @@
 *Visual Multi-NIC App Router & Strict Isolation Tool for Windows 10 / 11*
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0284C7?style=flat-square)](#)
-[![Size](https://img.shields.io/badge/Size-~358%20KB%20Lite-10B981?style=flat-square)](#)
-[![License](https://img.shields.io/badge/Edition-Free%20%2B%20Pro-F59E0B?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-v1.1.0%20Latest-F59E0B?style=flat-square)](#)
+[![Size](https://img.shields.io/badge/Size-~374%20KB%20Lite-10B981?style=flat-square)](#)
+[![License](https://img.shields.io/badge/Edition-Free%20%2B%20Pro%20黑金尊享版-D97706?style=flat-square)](#)
 
 **电脑同时接了两条网，却只能二选一？把软件直接拖进网卡卡片，从此各走各的宽带！**  
 *No more `route add` or broken ForceBindIP — drag any app onto WiFi, Ethernet, USB LAN, or a proxy lane.*
@@ -45,6 +46,18 @@ Windows 默认把所有软件一锅端全走优先级最高的那一条网。**�
 
 ---
 
+## 🔍 v1.1 重磅新增：单网卡 + 本机代理软件一键无缝分流！
+
+电脑只有一根网线、平时用本机代理软件（Clash / Mihomo / v2rayN / Shadowsocks 小飞机等）？现在完全不用折腾复杂规则：
+- **1 秒自动扫描本机 `127.0.0.1` 代理端口**，点击即生成可视化拖拽卡片；
+- **底层自动防死循环**：自动保护代理软件自身核心进程直连物理网卡，绝不断网；
+- **智能冲突预警**：启动分流前自动检测 Windows 系统代理 / TUN 双网卡冲突，支持**一键关闭冲突的系统代理**；
+- **免费版已开放 1 个本机代理端口免费体验**，单网卡用户也能立刻上手拖拽分流！
+
+![单网卡本机代理一键无缝接入](./poster_4_local_proxy_16x9.png)
+
+---
+
 ## 🌐 独家杀手锏：拯救没有 WiFi 的单网卡台式机
 
 家里或办公室只有一台双网电脑，旁边还有单网卡台式机？在双网电脑上点击任意线路卡片的 **「🌐 共享」**，同局域网的台式机粘贴地址即可立刻多出一条专属线路卡片，照样按软件拖拽精准分流！
@@ -62,10 +75,10 @@ Windows 默认把所有软件一锅端全走优先级最高的那一条网。**�
 
 ---
 
-## 💎 免费版 vs Pro 专业版
+## 💎 免费体验版 vs Pro 黑金尊享版
 
-- **Free 免费版**：永久免费，支持 **2 张物理网卡**、最多绑定 **3 个软件**，包含智能子进程关联、双出口测 IP 与实时监控。
-- **Pro 专业版（一次买断，终身使用）**：不限网卡数与软件数，解锁严格隔离、一键隔离浏览器、局域网共享、自定义代理/节点、网站域名规则、多场景方案、开机免弹窗自启与配置导入导出。
+- **Free 免费体验版**：永久免费，支持 **2 张物理网卡 + 1 个本机 `127.0.0.1` 代理端口**、最多绑定 **3 个软件**，包含自动扫描本机代理端口、自动防死循环、智能子进程关联与双出口测 IP。
+- **👑 Pro 黑金尊享版（一次买断，终身使用）**：解锁 **黑金尊享主题** + **不限网卡数、不限代理节点数、不限软件数**，解锁严格隔离防泄露、一键纯净隔离浏览器、局域网共享出口、远程协议节点直连（SS/Trojan/VLESS/VMess/Hy2）、网站域名分流、多场景方案、开机免弹窗自启与配置导入导出。
 
 > 🛒 **获取 Pro 终身买断激活码（早鸟特惠 ¥29.9 · 24h 自动发码）**：  
 > - **面包多直购（现货秒发，微信/支付宝）**：[https://mbd.pub/o/bread/YZaWm5hraw==](https://mbd.pub/o/bread/YZaWm5hraw==)  
