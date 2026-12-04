@@ -80,9 +80,9 @@ Windows 默认把所有软件一锅端全走优先级最高的那一条网。**�
 - **Free 免费体验版**：永久免费，支持 **2 张物理网卡 + 1 个本机 `127.0.0.1` 代理端口**、最多绑定 **3 个软件**，包含自动扫描本机代理端口、自动防死循环、智能子进程关联与双出口测 IP。
 - **👑 Pro 黑金尊享版（一次买断，终身使用）**：解锁 **黑金尊享主题** + **不限网卡数、不限代理节点数、不限软件数**，解锁严格隔离防泄露、一键纯净隔离浏览器、局域网共享出口、远程协议节点直连（SS/Trojan/VLESS/VMess/Hy2）、网站域名分流、多场景方案、开机免弹窗自启与配置导入导出。
 
-> 🛒 **获取 Pro 终身买断激活码（早鸟特惠 ¥29.9 · 24h 自动发码）**：  
-> - **面包多直购（现货秒发，微信/支付宝）**：[https://mbd.pub/o/bread/YZaWm5hraw==](https://mbd.pub/o/bread/YZaWm5hraw==)  
-> - **爱发电官方主页**：[https://ifdian.net/a/netlane](https://ifdian.net/a/netlane)
+> 🛒 **获取 Pro 终身买断激活码（早鸟特惠 ¥29.9 · 双平台 24h 自动发码）**：  
+> - **面包多直购（微信/支付宝秒发）**：[https://mbd.pub/o/bread/YZaWm5hraw==](https://mbd.pub/o/bread/YZaWm5hraw==)  
+> - **爱发电直购（微信/支付宝秒发）**：[https://ifdian.net/item/8e328498edb411f1acd452540025c377](https://ifdian.net/item/8e328498edb411f1acd452540025c377)（主页：[ifdian.net/a/netlane](https://ifdian.net/a/netlane)）
 
 ---
 
