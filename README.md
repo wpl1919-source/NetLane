@@ -6,7 +6,7 @@
 *Visual Multi-NIC App Router & Strict Isolation Tool for Windows 10 / 11*
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0284C7?style=flat-square)](#)
-[![Version](https://img.shields.io/badge/Version-v1.1.0%20Latest-F59E0B?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-v1.1.5%20Latest-F59E0B?style=flat-square)](#)
 [![Size](https://img.shields.io/badge/Size-~374%20KB%20Lite-10B981?style=flat-square)](#)
 [![License](https://img.shields.io/badge/Edition-Free%20%2B%20Pro%20黑金尊享版-D97706?style=flat-square)](#)
 
